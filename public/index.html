@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="小智 - 友善幽默的 AI 聊天助手，随时陪你聊天">
+  <meta name="theme-color" content="#4A90E2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="小智">
+  <meta name="application-name" content="小智">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- iOS Icons -->
+  <link rel="apple-touch-icon" sizes="72x72" href="/icons/icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="96x96" href="/icons/icon-96x96.png">
+  <link rel="apple-touch-icon" sizes="128x128" href="/icons/icon-128x128.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="/icons/icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192x192.png">
+  <link rel="apple-touch-icon" sizes="384x384" href="/icons/icon-384x384.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512x512.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+
+  <title>小智 - AI 聊天助手</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .welcome-text {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .welcome-text h2 {
+      color: #333;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-text p {
+      color: #666;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .api-section {
+      background: #f5f7fa;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .api-section h3 {
+      color: #333;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .api-code {
+      background: #2d3748;
+      color: #e2e8f0;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      word-break: break-all;
+    }
+
+    .install-guide {
+      margin-top: 20px;
+    }
+
+    .install-guide h3 {
+      color: #333;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .install-steps {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .install-steps ol {
+      margin-left: 20px;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .install-steps li {
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      background: #f5f7fa;
+      color: #999;
+      font-size: 12px;
+    }
+
+    .emoji {
+      font-size: 48px;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        border-radius: 0;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🤖 小智 AI</h1>
+      <p>友善幽默的聊天助手</p>
+    </div>
+
+    <div class="content">
+      <div class="welcome-text">
+        <span class="emoji">💬</span>
+        <h2>欢迎使用小智</h2>
+        <p>小智是一个友善、幽默、聪明的 AI 聊天助手，随时准备陪你聊天！</p>
+      </div>
+
+      <div class="api-section">
+        <h3>🔌 API 使用</h3>
+        <p style="color: #666; font-size: 14px; margin-bottom: 10px;">
+          你可以通过 API 与小智对话：
+        </p>
+        <div class="api-code">
+          POST /chat<br>
+          Content-Type: application/json<br><br>
+          {"message": "你好小智！"}
+        </div>
+      </div>
+
+      <div class="install-guide">
+        <h3>📱 安装到手机/电脑</h3>
+        <div class="install-steps">
+          <ol>
+            <li><strong>Android</strong>：Chrome 菜单 → 添加到主屏幕</li>
+            <li><strong>iPhone</strong>：Safari 分享 → 添加到主屏幕</li>
+            <li><strong>电脑</strong>：Chrome/Edge 地址栏 → 点击安装图标</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>💬 小智 AI 聊天助手 · 随时陪你聊天</p>
+    </div>
+  </div>
+
+  <script>
+    // 注册 Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((registration) => {
+            console.log('Service Worker 注册成功:', registration.scope);
+          })
+          .catch((error) => {
+            console.log('Service Worker 注册失败:', error);
+          });
+      });
+    }
+
+    // 检测是否支持安装提示
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      console.log('beforeinstallprompt event fired');
+      e.preventDefault();
+      deferredPrompt = e;
+
+      // 可以在这里显示一个自定义的安装提示按钮
+      // 例如：showInstallButton();
+    });
+
+    // 监听安装成功
+    window.addEventListener('appinstalled', (e) => {
+      console.log('应用已成功安装');
+      deferredPrompt = null;
+    });
+
+    // 如果是移动设备，提示可以添加到主屏幕
+    if (navigator.userAgent.match(/(iPhone|iPod|iPad).*AppleWebKit.*Mobile/)) {
+      console.log('iOS 设备：可以在 Safari 中添加到主屏幕');
+    } else if (navigator.userAgent.match(/Android.*Mobile/)) {
+      console.log('Android 设备：可以在 Chrome 中添加到主屏幕');
+    }
+  </script>
+</body>
+</html>

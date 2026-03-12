@@ -16,6 +16,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 # 复制项目代码
 COPY . .
 
+# 创建 public 目录（如果不存在）
+RUN mkdir -p public/icons
+
 # 暴露端口
 EXPOSE 8000
 

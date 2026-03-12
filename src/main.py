@@ -9,7 +9,7 @@ import cozeloop
 import uvicorn
 import time
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import StreamingResponse, JSONResponse
+from fastapi.responses import StreamingResponse, JSONResponse, FileResponse
 from langchain_core.runnables import RunnableConfig
 from langgraph.graph import StateGraph, END
 from langgraph.graph.state import CompiledStateGraph
@@ -235,6 +235,43 @@ class GraphService:
 
 service = GraphService()
 app = FastAPI()
+
+# 添加静态文件支持
+from fastapi.staticfiles import StaticFiles
+import os
+
+workspace_path = os.getenv("COZE_WORKSPACE_PATH", "/workspace/projects")
+public_dir = os.path.join(workspace_path, "public")
+
+# 如果 public 目录存在，挂载静态文件
+if os.path.exists(public_dir):
+    app.mount("/static", StaticFiles(directory=public_dir), name="static")
+
+    # 根路由返回 index.html
+    @app.get("/")
+    async def read_root():
+        index_path = os.path.join(public_dir, "index.html")
+        if os.path.exists(index_path):
+            return FileResponse(index_path)
+        return {"message": "小智 AI 聊天助手 API 运行中", "docs": "/docs"}
+
+    @app.get("/manifest.json")
+    async def get_manifest():
+        manifest_path = os.path.join(public_dir, "manifest.json")
+        if os.path.exists(manifest_path):
+            return FileResponse(manifest_path, media_type="application/json")
+        return {"error": "manifest.json not found"}
+
+    @app.get("/sw.js")
+    async def get_service_worker():
+        sw_path = os.path.join(public_dir, "sw.js")
+        if os.path.exists(sw_path):
+            return FileResponse(sw_path, media_type="application/javascript")
+        return {"error": "sw.js not found"}
+else:
+    @app.get("/")
+    async def read_root():
+        return {"message": "小智 AI 聊天助手 API 运行中", "docs": "/docs"}
 
 # OpenAI 兼容接口处理器
 openai_handler = OpenAIChatHandler(service)
